@@ -1,0 +1,185 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --header-height: 72px;
+  }
+
+  * {
+    @apply border-parchment-200;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-parchment-50 text-clinical-700 font-sans antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display text-heritage-900;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-heritage-600 ring-offset-2 ring-offset-parchment-50;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  .container-tight {
+    @apply mx-auto w-full max-w-3xl px-4 sm:px-6;
+  }
+
+  .container-wide {
+    @apply mx-auto w-full max-w-page px-4 sm:px-6 lg:px-8;
+  }
+
+  .container-prose {
+    @apply mx-auto w-full max-w-[640px] px-4 sm:px-6;
+  }
+
+  .hairline {
+    @apply border-t border-parchment-200;
+  }
+
+  .hairline-b {
+    @apply border-b border-parchment-200;
+  }
+
+  .section-padding {
+    @apply py-section sm:py-20 lg:py-section-lg;
+  }
+
+  /* ── Design system (Phase 14) ───────────────────────────────────── */
+
+  .ds-section-body {
+    @apply mt-12;
+  }
+
+  .ds-section-body-lg {
+    @apply mt-14;
+  }
+
+  .ds-content-detail {
+    @apply mx-auto w-full max-w-detail;
+  }
+
+  .ds-content-detail-stack {
+    @apply ds-content-detail space-y-12;
+  }
+
+  .ds-panel {
+    @apply border border-parchment-200 bg-parchment-50;
+  }
+
+  .ds-panel-white {
+    @apply border border-parchment-200 bg-white;
+  }
+
+  .ds-panel-cell {
+    @apply border border-parchment-200 bg-white p-5 sm:p-6;
+  }
+
+  .ds-form-shell {
+    @apply ds-panel p-6 sm:p-8;
+  }
+
+  .ds-list {
+    @apply divide-y divide-parchment-200 border border-parchment-200 bg-white;
+  }
+
+  .ds-list-row {
+    @apply border-b border-parchment-200 px-6 py-5 last:border-b-0 sm:px-8;
+  }
+
+  .ds-filter-chip {
+    @apply border px-3 py-1.5 font-mono text-[0.65rem] uppercase tracking-wider transition-colors;
+  }
+
+  .ds-filter-chip-active {
+    @apply border-heritage-700 bg-heritage-700 text-parchment-50;
+  }
+
+  .ds-filter-chip-inactive {
+    @apply border-parchment-300 bg-parchment-50 text-clinical-600 hover:border-heritage-400 hover:text-heritage-800;
+  }
+
+  .ds-link-cta {
+    @apply text-sm font-semibold text-heritage-700 underline-offset-4 hover:underline;
+  }
+
+  .doc-photo-heritage {
+    background:
+      linear-gradient(145deg, rgba(61, 18, 25, 0.92) 0%, rgba(107, 31, 46, 0.75) 100%),
+      repeating-linear-gradient(
+        -45deg,
+        transparent,
+        transparent 2px,
+        rgba(250, 247, 242, 0.03) 2px,
+        rgba(250, 247, 242, 0.03) 4px
+      );
+  }
+
+  .doc-photo-clinical {
+    background:
+      linear-gradient(160deg, rgba(15, 20, 25, 0.95) 0%, rgba(61, 74, 87, 0.85) 100%),
+      linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0.02) 1px,
+        transparent 1px
+      );
+    background-size: auto, 24px 24px;
+  }
+
+  .doc-photo-portrait {
+    background:
+      linear-gradient(180deg, rgba(240, 235, 227, 1) 0%, rgba(228, 221, 210, 1) 100%);
+  }
+
+  .timeline-spine {
+    @apply relative;
+  }
+
+  .timeline-spine::before {
+    content: '';
+    @apply absolute left-0 right-0 top-1/2 h-px -translate-y-1/2 bg-parchment-300;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
